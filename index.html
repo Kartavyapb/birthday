@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Birthday Wish</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(270deg, #ff9a9e, #fad0c4, #fbc2eb, #a1c4fd, #c2e9fb);
+            background-size: 1000% 1000%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .form-box {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            text-align: center;
+            color: white;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .form-box h2 {
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            background: linear-gradient(90deg, #ff85a1, #d88cff, #9d79ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+
+        input {
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        button {
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(90deg, #ff6a00, #ee0979);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0px 0px 15px rgba(255, 100, 150, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <div class="form-box">
+        <h2>💖🥰 Enter Your Name My Cutie 🥰💖</h2>
+        <form onsubmit="goToBirthday(event)">
+            <input type="text" id="nameInput" placeholder="Enter your name" required>
+            <button type="submit">✨ Go ✨</button>
+        </form>
+    </div>
+
+    <script>
+        function goToBirthday(event) {
+            event.preventDefault();
+            const name = document.getElementById("nameInput").value;
+            // pass name in URL
+            window.location.href = "birthday.html?name=" + encodeURIComponent(name);
+        }
+    </script>
+</body>
+</html>
